@@ -9,6 +9,11 @@ body {
   min-height: 100vh;
 }
 
+.btn {
+  margin-right: 30px;
+  margin-left: 700px;
+} 
+
 main {
   background: white;
   padding: 2rem;
@@ -30,12 +35,37 @@ form {
   gap: 1rem;
 }
 
+/*
 input[type="file"] {
   border: 2px dashed #aaa;
   padding: 1rem;
   border-radius: 8px;
   cursor: pointer;
   background: #fafafa;
+}*/
+.drop {
+  border: 2px dashed #2a3a5d;
+  border-radius: 14px;
+  padding: 28px;
+  text-align: center;
+  background: linear-gradient(180deg, rgba(139, 178, 255, 0.5), rgba(80, 138, 255, 0.35));
+  cursor: pointer;
+  transition: .2s
+}
+
+.drop:hover {
+  border-color: #2f508d;
+  background: rgba(158, 190, 255, 0.6)
+}
+
+.drop input {
+  display: none
+}
+
+.op {
+  width: 60px;
+  display: flex;
+  align-items: end;
 }
 
 button {
@@ -45,8 +75,22 @@ button {
   background: #0070f3;
   color: white;
   font-weight: bold;
+  width: 100%;
   cursor: pointer;
-  transition: background 0.2s;
+  transition: background 0.2s, opacity 0.2s;
+}
+
+button:disabled,
+.btn[disabled] {
+  background: #b3c2d6 !important;
+  color: #fff !important;
+  cursor: not-allowed !important;
+  opacity: 0.7;
+}
+
+button:hover:disabled,
+.btn[disabled]:hover {
+  background: #b3c2d6 !important;
 }
 
 button:hover {
@@ -72,4 +116,37 @@ button:hover {
   align-items: center;
   justify-content: center;
   transition: width 0.3s ease;
+}
+
+/* Notification styles */
+.notification {
+  background: #fff;
+  color: #333;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  padding: 1rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 500;
+  position: absolute;
+  right: -220px;
+  top: 0;
+  opacity: 0;
+  transform: translateX(40px);
+  transition: opacity 0.4s cubic-bezier(.4, 0, .2, 1), transform 0.4s cubic-bezier(.4, 0, .2, 1);
+  pointer-events: none;
+  z-index: 10;
+}
+
+.notification.show {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+}
+
+.notification.success {
+  border-left: 6px solid #00c853;
+}
+
+.notification.error {
+  border-left: 6px solid #d50000;
 }
