@@ -9,11 +9,6 @@ body {
   min-height: 100vh;
 }
 
-.btn {
-  margin-right: 30px;
-  margin-left: 700px;
-} 
-
 main {
   background: white;
   padding: 2rem;
@@ -25,7 +20,8 @@ main {
 }
 
 h1 {
-  margin-bottom: 1rem;
+  margin-top: 1em;
+  margin-bottom: 3rem;
   color: #333;
 }
 
@@ -35,14 +31,6 @@ form {
   gap: 1rem;
 }
 
-/*
-input[type="file"] {
-  border: 2px dashed #aaa;
-  padding: 1rem;
-  border-radius: 8px;
-  cursor: pointer;
-  background: #fafafa;
-}*/
 .drop {
   border: 2px dashed #2a3a5d;
   border-radius: 14px;
